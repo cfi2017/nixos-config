@@ -40,7 +40,6 @@ let
         0
       ];
       workspace_axis = "horizontal";
-      layout.scrolling.default_extent_fraction = 1.0;
     };
     "Lenovo Group Limited Legion 27Q-10 UPACC725" = {
       scale = 0.8;
@@ -50,7 +49,6 @@ let
         0
       ];
       workspace_axis = "horizontal";
-      layout.scrolling.default_extent_fraction = 1.0;
     };
     "PNP(AOC) U34G2G4R3 0x00000B3E" = {
       position = [
@@ -72,7 +70,6 @@ let
         (-560)
       ];
       workspace_axis = "horizontal";
-      layout.scrolling.default_extent_fraction = 1.0;
     };
     "Samsung Electric Company LS24A600U H4ZRC04399" = {
       position = [
@@ -122,14 +119,14 @@ in
             ];
           };
           input.touchpad.natural_scroll = false;
+          input.mouse.sensitivity = -0.2;
           output = outputs;
           keybinds = {
-            # Umbriel's modifier-only launcher remains available; these map
-            # the Niri shortcuts onto Umbriel actions.
-            "Mod" = "spawn noctalia msg panel-toggle launcher";
+            # The launcher is on Mod+D; the other shortcuts map Niri actions
+            # onto Umbriel equivalents.
             "Mod+Return" = "spawn kitty";
             "Mod+Shift+Return" = "spawn ${kitty-cwd}";
-            "Mod+D" = "spawn vicinae toggle";
+            "Mod+D" = "spawn noctalia msg panel-toggle launcher";
             "Mod+F1" = "cheatsheet-toggle";
             "Mod+Shift+Q" = "window-close";
 
@@ -251,6 +248,14 @@ in
             annotate = true;
           };
         };
+        settings.plugins.enabled = [
+          "harveywuk/airpods"
+          "noctalia/umbriel-companion"
+          "andrewdems/vpn-manager"
+          "barrulus/umbriel-shaders"
+          "notfinaldev/spotify"
+          "goatnath/spotify-lyrics"
+        ];
       };
     };
   };

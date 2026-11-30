@@ -290,6 +290,7 @@ in
                 accel-profile "flat"
             }
             mouse {
+                accel-speed -0.2
                 accel-profile "flat"
             }
             focus-follows-mouse max-scroll-amount="0%"
