@@ -32,7 +32,9 @@ in
   };
 
   config = lib.mkIf config.cfi2017.graphical.hypridle.enable {
-    home-manager.users.${config.cfi2017.user.name} = {
+    home-manager.users.${config.cfi2017.user.name} = { lib, ... }: {
+      systemd.user.services.hypridle.Unit.ConditionEnvironment = lib.mkForce "NIRI_SOCKET";
+
       services.hypridle = {
         enable = true;
         settings = {

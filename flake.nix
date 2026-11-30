@@ -41,6 +41,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Use the latest commits already present in the Noctalia Cachix cache.
+    # Keep Umbriel's nixpkgs input independent so the cache store paths match.
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+    };
+
+    sable = {
+      url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/latest";
+    };
+
     # Catpuccin theming
     nix-colors = {
       url = "github:misterio77/nix-colors";
@@ -123,10 +136,12 @@
     extra-substituters = [
       "https://vicinae.cachix.org"
       "https://wazuh.cachix.org"
+      "https://noctalia.cachix.org"
     ];
     extra-trusted-public-keys = [
       "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
       "wazuh.cachix.org-1:NflEnqc62gXNPSzRtdOmuzDyfGK7yrTc6C2znraX3B8="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
 

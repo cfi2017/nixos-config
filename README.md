@@ -19,6 +19,14 @@ The core logic is organized in the `modules/` directory, which is split into thr
 - **pkgs/**: Custom packages and derivations that are not available in other sources.
 - **secrets/**: Contains secret files encrypted with SOPS, which are securely decrypted at build time.
 
+### Alternative desktop profile
+
+Niri and Umbriel with Noctalia are both available in the login session chooser
+(press F3). Umbriel is the default session; Noctalia starts with it. To make
+Niri the default again, set `services.displayManager.defaultSession = "niri";`.
+The portrait Legion and Samsung displays use vertical scrolling in Umbriel,
+with `Mod+WheelUp` / `Mod+WheelDown` to move through windows.
+
 ### niri Cheat Sheet
 
 `Mod` is the **Super** key. Bindings are defined in

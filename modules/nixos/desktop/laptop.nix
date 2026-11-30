@@ -9,7 +9,7 @@ let
 
   # Undocking with the lid shut leaves the machine awake with zero active
   # outputs: logind evaluates lid policy only on the lid *event*, never on a
-  # display hotplug, and niri keeps the internal panel off for as long as the
+  # display hotplug, and the compositor keeps the internal panel off while the
   # lid is closed. Without this the laptop stays awake in your bag.
   lidGuard = pkgs.writeShellApplication {
     name = "lid-guard";
@@ -31,7 +31,7 @@ in
 {
   config = lib.mkIf (config.cfi2017.graphical.enable && config.cfi2017.graphical.laptop) {
     # Docked -- or with any external display connected -- closing the lid does
-    # nothing, and niri turns the internal panel off by itself. Everything else
+    # nothing, and the desktop session disables the internal panel. Everything else
     # suspends, including "charger attached but no monitor", which is a bag
     # rather than a desk.
     services.logind.settings.Login = {

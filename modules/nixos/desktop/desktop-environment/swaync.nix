@@ -1,4 +1,10 @@
-{ config, lib, pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
   options.cfi2017.graphical.swaync = {
     enable = lib.mkEnableOption "Enable swaync";
   };
@@ -6,6 +12,8 @@
   config = lib.mkIf config.cfi2017.graphical.swaync.enable {
     home-manager.users.${config.cfi2017.user.name} = {
       home.packages = [ pkgs.libnotify ];
+      systemd.user.services.swaync.Unit.ConditionEnvironment = lib.mkForce "NIRI_SOCKET";
+
       services.swaync = {
         enable = true;
 
@@ -119,7 +127,9 @@
               show-per-app = true;
               show-per-app-label = false;
             };
-            dnd = { text = " Silence"; };
+            dnd = {
+              text = " Silence";
+            };
             mpris = {
               iamge-size = 85;
               image-radius = 5;

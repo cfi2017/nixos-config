@@ -10,8 +10,10 @@
 
   config = lib.mkIf config.cfi2017.graphical.waybar.enable {
     home-manager.users.${config.cfi2017.user.name} =
-      { pkgs, ... }:
+      { lib, pkgs, ... }:
       {
+        systemd.user.services.waybar.Unit.ConditionEnvironment = lib.mkForce "NIRI_SOCKET";
+
         programs.waybar = {
           enable = true;
           systemd.enable = true;

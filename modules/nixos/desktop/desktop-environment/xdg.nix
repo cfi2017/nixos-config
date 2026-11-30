@@ -1,9 +1,14 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
 }:
+let
+  umbrielPortal =
+    inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-umbriel;
+in
 {
   options.cfi2017.graphical.xdg.enable = lib.mkEnableOption "xdg folders";
 
@@ -44,19 +49,17 @@
             #
             # xdg-desktop-portal loads its backends from this home-manager profile
             # directory, so every backend we need at runtime must be listed here.
-            # niri's screencast goes through xdg-desktop-portal-gnome (niri exposes
-            # org.gnome.Mutter.ScreenCast, and the system-level programs.niri module
-            # ships /etc/xdg/xdg-desktop-portal/niri-portals.conf routing ScreenCast
-            # -> gnome). Without gnome+gtk here the profile only had wlr, so
-            # the ScreenCast portal interface never came up and screen sharing under
-            # niri silently did nothing. gtk is the niri fallback backend.
+            # Both session-specific portal configs are available at login;
+            # each compositor selects its own screencast backend.
             extraPortals = with pkgs; [
               xdg-desktop-portal-gnome
               xdg-desktop-portal-gtk
               xdg-desktop-portal-wlr
+              umbrielPortal
             ];
-            configPackages = with pkgs; [
-              xdg-desktop-portal-wlr
+            configPackages = [
+              pkgs.xdg-desktop-portal-wlr
+              umbrielPortal
             ];
           };
           userDirs = {

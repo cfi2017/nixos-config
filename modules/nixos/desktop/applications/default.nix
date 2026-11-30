@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   ...
 }:
@@ -17,7 +18,7 @@
         pkgs.obsidian
         pkgs.wireshark
         pkgs.headlamp
-        pkgs.sable
+        inputs.sable.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
         pkgs.signal-desktop
         pkgs.spotify
         pkgs.citrix-workspace
