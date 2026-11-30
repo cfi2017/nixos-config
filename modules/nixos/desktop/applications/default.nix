@@ -19,6 +19,9 @@
         pkgs.headlamp
         pkgs.sable
         pkgs.signal-desktop
+        pkgs.spotify
+        pkgs.citrix-workspace
+        pkgs.keepassxc
         # pkgs.libreoffice
         # pkgs.super-productivity
       ];

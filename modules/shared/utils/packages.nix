@@ -33,13 +33,10 @@
       mumble
       openvpn
       trippy
-      spotify
       bitwarden-cli
       gopass
       sshpass
-      keepassxc
       lbdb
-      citrix-workspace
       ccid
       pcsclite
       usbutils
