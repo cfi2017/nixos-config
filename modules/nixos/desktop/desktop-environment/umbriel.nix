@@ -15,6 +15,31 @@ let
     ];
   };
 
+  librepods = pkgs.stdenv.mkDerivation {
+    pname = "librepods-noctalia";
+    version = "unstable";
+    src = inputs.librepods;
+    nativeBuildInputs = with pkgs; [
+      cmake
+      ninja
+      pkg-config
+      qt6.wrapQtAppsHook
+    ];
+    buildInputs = with pkgs; [
+      libpulseaudio
+      openssl
+      qt6.qtbase
+      qt6.qtconnectivity
+      qt6.qtdeclarative
+      qt6.qttools
+    ];
+    cmakeFlags = [ "-DBUILD_TESTING=OFF" ];
+  };
+
+  lyricsPython = pkgs.python3.withPackages (pythonPackages: [
+    pythonPackages.syncedlyrics
+  ]);
+
   # These three displays are configured in portrait orientation in the Niri
   # profile. A horizontal workspace axis makes Umbriel's scrolling strip run
   # vertically on them; their windows then scroll up and down the screen.
@@ -92,6 +117,12 @@ in
 
     environment.systemPackages = with pkgs; [
       brightnessctl
+      coreutils
+      gtk3
+      libnotify
+      playerctl
+      procps
+      lyricsPython
       wl-clipboard
     ];
 
@@ -101,9 +132,44 @@ in
         inputs.noctalia.homeModules.default
       ];
 
+      home.packages = [
+        librepods
+        pkgs.spotify-player
+      ];
+
+      systemd.user.services.librepods = {
+        Unit = {
+          Description = "AirPods support for the Noctalia shell";
+          After = [ "graphical-session.target" ];
+          PartOf = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStart = "${librepods}/bin/librepods --headless";
+          Restart = "on-failure";
+          RestartSec = 5;
+          Environment = [ "QT_LOGGING_RULES=openpods.debug=false" ];
+          UMask = "0077";
+        };
+        Install.WantedBy = [ "graphical-session.target" ];
+      };
+
+      systemd.user.services.noctalia-spotify-lyrics = {
+        Unit = {
+          Description = "Noctalia Spotify lyrics daemon";
+          After = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStart = "${lyricsPython}/bin/python3 ${inputs.noctalia-community-plugins}/spotify-lyrics/spotify_lyrics_daemon.py";
+          Restart = "always";
+          RestartSec = 3;
+        };
+        Install.WantedBy = [ "default.target" ];
+      };
+
       programs.umbriel = {
         enable = true;
         settings = {
+          include.optional.files = [ "noctalia-shaders.toml" ];
           events = {
             lid_close = "umbriel msg output-disable eDP-1";
             lid_open = "umbriel msg output-enable eDP-1";
@@ -256,6 +322,38 @@ in
           "notfinaldev/spotify"
           "goatnath/spotify-lyrics"
         ];
+        settings.bar.default = {
+          start = [
+            "launcher"
+            "workspaces"
+            "airpods"
+          ];
+          center = [ "clock" ];
+          end = [
+            "media"
+            "spotify-lyrics"
+            "vpn-manager"
+            "umbriel-companion"
+            "umbriel-shaders"
+            "tray"
+            "notifications"
+            "clipboard"
+            "network"
+            "bluetooth"
+            "volume"
+            "brightness"
+            "battery"
+            "control-center"
+            "session"
+          ];
+        };
+        settings.widget = {
+          airpods.type = "harveywuk/airpods:airpods";
+          spotify-lyrics.type = "goatnath/spotify-lyrics:lyrics";
+          vpn-manager.type = "andrewdems/vpn-manager:bar";
+          umbriel-companion.type = "noctalia/umbriel-companion:bar";
+          umbriel-shaders.type = "barrulus/umbriel-shaders:shaders-bar";
+        };
       };
     };
   };

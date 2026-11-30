@@ -10,6 +10,10 @@
   };
 
   config = lib.mkIf config.cfi2017.graphical.sound.enable {
+    cfi2017.core.zfs.systemDataLinks = lib.mkIf config.cfi2017.persistence.enable [
+      "/var/lib/bluetooth"
+    ];
+
     security = {
       rtkit.enable = true;
     };
