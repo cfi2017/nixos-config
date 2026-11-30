@@ -10,7 +10,7 @@ The core logic is organized in the `modules/` directory, which is split into thr
 
 - **Shared Modules** (`modules/shared`): This is the foundation for all systems, regardless of the operating system. It includes common configurations for `home-manager`, development tools (`development/`), base system settings (`config/`), and essential utilities like ZSH, Git, and SSH (`utils/`). These modules ensure a consistent user experience across every machine.
 
-- **NixOS Modules** (`modules/nixos`): These modules are specific to Linux hosts. They handle system-level concerns like network connectivity (`connectivity/`), the desktop environment (Hyprland, applications, theming in `desktop/`), storage with ZFS (`storage/`), and virtualization with Docker and KVM (`virtualization/`).
+- **NixOS Modules** (`modules/nixos`): These modules are specific to Linux hosts. They handle system-level concerns like network connectivity (`connectivity/`), the desktop environment (Niri, applications, theming in `desktop/`), storage with ZFS (`storage/`), and virtualization with Docker and KVM (`virtualization/`).
 
 ### Additional Components
 
@@ -40,9 +40,9 @@ The core logic is organized in the `modules/` directory, which is split into thr
 | `Mod+Shift+P` | Power off monitors |
 | `Mod+F1` | Show hotkey overlay |
 
-The screen also auto-locks on idle (hypridle → hyprlock), the same as the
-hyprland session. Laptop volume/mic/brightness keys (`XF86Audio*`,
-`XF86MonBrightness*`) work too, including while locked.
+The screen also auto-locks on idle (hypridle → hyprlock). Laptop volume,
+microphone, and brightness keys (`XF86Audio*`, `XF86MonBrightness*`) work too,
+including while locked.
 
 **Focus (niri is a scrollable-tiling WM — windows live in horizontal columns)**
 

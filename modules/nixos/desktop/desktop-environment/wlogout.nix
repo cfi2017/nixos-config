@@ -1,5 +1,5 @@
 { config, lib, ... }: {
-  config = lib.mkIf config.cfi2017.graphical.hyprland.enable {
+  config = lib.mkIf config.cfi2017.graphical.niri.enable {
     home-manager.users.${config.cfi2017.user.name} = { pkgs, ... }: {
       programs.wlogout = {
         enable = true;
@@ -24,7 +24,7 @@
           }
           {
             label = "logout";
-            action = "hyprctl dispatch exit 0";
+            action = "niri msg action quit";
             text = "Logout";
             keybind = "e";
           }

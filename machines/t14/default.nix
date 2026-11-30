@@ -36,8 +36,6 @@
     enableRedistributableFirmware = true;
     enableAllFirmware = true;
     graphics.enable = true;
-    # The shared Hyprland module currently defaults to NVIDIA. Keep enrollment
-    # vendor-neutral until the generated hardware configuration is reviewed.
     nvidia.open = false;
   };
 
@@ -90,7 +88,6 @@
     graphical = {
       enable = true;
       laptop = true;
-      hyprland.enable = true;
       xdg.enable = true;
     };
   };

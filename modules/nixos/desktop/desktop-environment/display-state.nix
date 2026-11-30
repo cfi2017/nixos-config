@@ -1,8 +1,8 @@
 # Probes the physical display/power state from sysfs, for the places that need
 # to answer "is this laptop actually usable right now?" -- the lid guard in
 # ../laptop.nix and the hypridle suspend gate. Deliberately kept out of the
-# compositor so it behaves the same under niri and hyprland, and so it still
-# works from a udev-triggered system service where no session exists at all.
+# compositor so it behaves the same under niri, and works from a
+# udev-triggered system service where no session exists at all.
 { pkgs }:
 pkgs.writeShellApplication {
   name = "display-state";

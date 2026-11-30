@@ -1,10 +1,8 @@
 { ... }:
 {
   imports = [
-    ./hyprland.nix
     ./niri.nix
     ./waybar.nix
-    ./hyprpaper.nix
     ./hypridle.nix
     ./hyprlock.nix
     ./wlogout.nix

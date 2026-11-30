@@ -29,12 +29,7 @@
               #   "DP-5"
               #   "HDMI-A-1"
               # ];
-              # Both modules are listed so the same bar works under either
-              # compositor; each only renders when its compositor is running.
-              modules-left = [
-                "niri/workspaces"
-                "hyprland/workspaces"
-              ];
+              modules-left = [ "niri/workspaces" ];
               modules-center = [ ];
               modules-right = [
                 "cpu"
@@ -55,24 +50,6 @@
                 # niri workspaces are unnamed, so the default {value} renders
                 # blank; {index} shows the workspace numbers.
                 format = "{index}";
-              };
-
-              "hyprland/workspaces" = {
-                disable-scroll = true;
-                sort-by-name = false;
-                all-outputs = false;
-                #persistent-workspaces = {
-                #  "Home" = [ ];
-                #  "2" = [ ];
-                #  "3" = [ ];
-                #  "4" = [ ];
-                #  "5" = [ ];
-                #  "6" = [ ];
-                #  "7" = [ ];
-                #  "8" = [ ];
-                #  "9" = [ ];
-                #  "10" = [ ];
-                #};
               };
 
               "tray" = {

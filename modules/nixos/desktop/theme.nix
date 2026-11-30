@@ -57,7 +57,6 @@
             accent = "dark";
             flavor = config.cfi2017.colorScheme.flavor;
           };
-          hyprland.enable = false;
         };
 
         # Advertise a dark preference through the XDG "appearance" portal

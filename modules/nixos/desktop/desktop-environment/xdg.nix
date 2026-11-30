@@ -29,15 +29,6 @@
       ".config/Logseq"
     ];
 
-    # xdg = {
-    #   portal = {
-    #     enable = true;
-    #     wlr.enable = true;
-    #     extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];
-    #     configPackages = with pkgs; [ xdg-desktop-portal-hyprland ];
-    #   };
-    # };
-
     home-manager.users.${config.cfi2017.user.name} =
       { pkgs, ... }:
       {
@@ -56,18 +47,15 @@
             # niri's screencast goes through xdg-desktop-portal-gnome (niri exposes
             # org.gnome.Mutter.ScreenCast, and the system-level programs.niri module
             # ships /etc/xdg/xdg-desktop-portal/niri-portals.conf routing ScreenCast
-            # -> gnome). Without gnome+gtk here the profile only had hyprland+wlr, so
+            # -> gnome). Without gnome+gtk here the profile only had wlr, so
             # the ScreenCast portal interface never came up and screen sharing under
-            # niri silently did nothing. gtk is the niri fallback backend; hyprland
-            # (and wlr) stay for the Hyprland session.
+            # niri silently did nothing. gtk is the niri fallback backend.
             extraPortals = with pkgs; [
               xdg-desktop-portal-gnome
               xdg-desktop-portal-gtk
-              xdg-desktop-portal-hyprland
               xdg-desktop-portal-wlr
             ];
             configPackages = with pkgs; [
-              xdg-desktop-portal-hyprland
               xdg-desktop-portal-wlr
             ];
           };

@@ -21,11 +21,9 @@
   config = lib.mkIf config.cfi2017.graphical.enable {
     cfi2017 = {
       graphical = {
-        hyprland.enable = lib.mkDefault true;
         niri.enable = lib.mkDefault true;
         hyprlock.enable = lib.mkDefault true;
         hypridle.enable = lib.mkDefault true;
-        hyprpaper.enable = lib.mkDefault true;
         waybar.enable = lib.mkDefault true;
         swaync.enable = lib.mkDefault true;
         xdg.enable = lib.mkDefault true;

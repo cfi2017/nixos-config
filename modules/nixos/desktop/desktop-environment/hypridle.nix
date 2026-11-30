@@ -7,15 +7,11 @@
 let
   displayState = import ./display-state.nix { inherit pkgs; };
 
-  # hypridle is shared by the hyprland and niri sessions, so dispatch on
-  # whichever compositor actually owns the session -- `hyprctl dispatch dpms`
-  # is a no-op under niri. NIRI_SOCKET is present in the systemd user
-  # environment, so it reaches this service.
+  # hypridle handles idle actions for the niri session. NIRI_SOCKET is present
+  # in the systemd user environment, so it reaches this service.
   dpms = pkgs.writeShellScript "dpms" ''
     if [ -n "''${NIRI_SOCKET:-}" ]; then
       ${config.programs.niri.package}/bin/niri msg action "power-$1-monitors"
-    elif [ -n "''${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
-      ${pkgs.hyprland}/bin/hyprctl dispatch dpms "$1"
     fi
   '';
 

@@ -6,8 +6,8 @@
 }:
 let
   kitty-cwd = import ./kitty-cwd.nix { inherit pkgs; };
-  # Wallpapers live next to this module. hyprpaper crashes under niri (it is a
-  # Hyprland-only tool), so the niri session paints the background with swaybg.
+  # Wallpapers live next to this module; the niri session paints the
+  # background with swaybg.
   wallpaperTeal = ./_assets/wallpaper-space-teal.png;
 
   outputModule = lib.types.submodule {
@@ -260,7 +260,7 @@ in
       slurp
       grim
       grimblast
-      swaybg # wallpaper daemon (hyprpaper is Hyprland-only and crashes on niri)
+      swaybg # wallpaper daemon
       brightnessctl
       xwayland-satellite # xwayland support for niri
     ];
@@ -357,7 +357,7 @@ in
         spawn-at-startup "${pkgs.networkmanagerapplet}/bin/nm-applet"
         spawn-at-startup "${pkgs.blueman}/bin/blueman-applet"
         spawn-at-startup "${pkgs.xwayland-satellite}/bin/xwayland-satellite"
-        // Start gnome-keyring (secrets/ssh/gpg) like the hyprland session does.
+        // Start gnome-keyring for secrets, SSH, and GPG.
         spawn-at-startup "sh" "-c" "eval $(${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --start --components=secrets,ssh,gpg,pkcs11)"
 
         environment {
@@ -460,9 +460,9 @@ in
             Mod+Ctrl+K { set-window-height "-10%"; }
             Mod+Ctrl+J { set-window-height "+10%"; }
 
-            // Lock screen (same hyprlock the hypridle idle-timer uses).
+            // Lock screen (same hyprlock the hypridle idle timer uses).
             Mod+Alt+L { spawn "${pkgs.hyprlock}/bin/hyprlock"; }
-            // File manager, notification centre, clipboard history (parity with hyprland).
+            // File manager, notification centre, and clipboard history.
             Mod+Alt+E { spawn "${pkgs.kitty}/bin/kitty" "--hold" "-e" "${pkgs.yazi}/bin/yazi"; }
             Mod+Alt+N { spawn "${pkgs.swaynotificationcenter}/bin/swaync-client" "-t" "-sw"; }
             Mod+Alt+V { spawn "sh" "-c" "${pkgs.cliphist}/bin/cliphist list | ${pkgs.fuzzel}/bin/fuzzel --dmenu | ${pkgs.cliphist}/bin/cliphist decode | ${pkgs.wl-clipboard}/bin/wl-copy"; }
