@@ -6,6 +6,8 @@
   ...
 }:
 let
+  kitty-cwd = import ./kitty-cwd.nix { inherit pkgs; };
+
   noctaliaCache = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
     extra-trusted-public-keys = [
@@ -93,8 +95,6 @@ in
 
     environment.systemPackages = with pkgs; [
       brightnessctl
-      grim
-      slurp
       wl-clipboard
     ];
 
@@ -115,15 +115,96 @@ in
           layout = {
             mode = "scrolling";
             gap = 8;
+            extent_presets = [
+              0.333
+              0.5
+              0.667
+            ];
           };
+          input.touchpad.natural_scroll = false;
           output = outputs;
           keybinds = {
+            # Umbriel's modifier-only launcher remains available; these map
+            # the Niri shortcuts onto Umbriel actions.
             "Mod" = "spawn noctalia msg panel-toggle launcher";
             "Mod+Return" = "spawn kitty";
-            "Mod+Q" = "window-close";
+            "Mod+Shift+Return" = "spawn ${kitty-cwd}";
+            "Mod+D" = "spawn vicinae toggle";
+            "Mod+F1" = "cheatsheet-toggle";
+            "Mod+Shift+Q" = "window-close";
+
+            "Mod+H" = "window-focus-left";
+            "Mod+L" = "window-focus-right";
+            "Mod+J" = "window-focus-down";
+            "Mod+K" = "window-focus-up";
+
+            "Mod+Shift+H" = "column-move-left";
+            "Mod+Shift+L" = "column-move-right";
+            "Mod+Shift+J" = "window-move-down";
+            "Mod+Shift+K" = "window-move-up";
+            "Mod+Comma" = "window-consume-from-right";
+            "Mod+Period" = "window-move-right";
+
+            "Mod+Ctrl+Left" = "output-focus-left";
+            "Mod+Ctrl+Down" = "output-focus-down";
+            "Mod+Ctrl+Up" = "output-focus-up";
+            "Mod+Ctrl+Right" = "output-focus-right";
+            "Mod+Shift+Ctrl+Left" = "column-move-to-output-left";
+            "Mod+Shift+Ctrl+Down" = "column-move-to-output-down";
+            "Mod+Shift+Ctrl+Up" = "column-move-to-output-up";
+            "Mod+Shift+Ctrl+Right" = "column-move-to-output-right";
+
+            "Mod+Page_Down" = "workspace-next";
+            "Mod+Page_Up" = "workspace-previous";
+            "Mod+U" = "workspace-next";
+            "Mod+I" = "workspace-previous";
+            "Mod+Ctrl+Page_Down" = "column-move-to-workspace-next";
+            "Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous";
+            "Mod+Ctrl+U" = "column-move-to-workspace-next";
+            "Mod+Ctrl+I" = "column-move-to-workspace-previous";
+
+            "Mod+1" = "workspace-switch 1";
+            "Mod+2" = "workspace-switch 2";
+            "Mod+3" = "workspace-switch 3";
+            "Mod+4" = "workspace-switch 4";
+            "Mod+5" = "workspace-switch 5";
+            "Mod+6" = "workspace-switch 6";
+            "Mod+7" = "workspace-switch 7";
+            "Mod+8" = "workspace-switch 8";
+            "Mod+9" = "workspace-switch 9";
+            "Mod+Shift+1" = "column-move-to-workspace 1";
+            "Mod+Shift+2" = "column-move-to-workspace 2";
+            "Mod+Shift+3" = "column-move-to-workspace 3";
+            "Mod+Shift+4" = "column-move-to-workspace 4";
+            "Mod+Shift+5" = "column-move-to-workspace 5";
+            "Mod+Shift+6" = "column-move-to-workspace 6";
+            "Mod+Shift+7" = "column-move-to-workspace 7";
+            "Mod+Shift+8" = "column-move-to-workspace 8";
+            "Mod+Shift+9" = "column-move-to-workspace 9";
+
+            "Mod+V" = "window-toggle-floating";
+            "Mod+F" = "window-toggle-maximize";
+            "Mod+Shift+F" = "window-toggle-fullscreen";
+            "Mod+R" = "window-cycle-primary-extent";
+            "Mod+Ctrl+H" = "window-modify-primary-extent -0.1";
+            "Mod+Ctrl+L" = "window-modify-primary-extent 0.1";
+            "Mod+Ctrl+K" = "window-modify-secondary-extent -0.1";
+            "Mod+Ctrl+J" = "window-modify-secondary-extent 0.1";
+
+            "Mod+Alt+L" = "spawn hyprlock";
+            "Mod+Alt+E" = "spawn kitty --hold -e yazi";
+            "Mod+Alt+N" = "spawn noctalia msg panel-toggle notifications";
+            "Mod+Alt+V" = "spawn noctalia msg panel-toggle clipboard";
+
+            "Print" = "spawn noctalia msg screenshot-region";
+            "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen";
+            "Alt+Print" = "spawn noctalia msg screenshot-window";
+
             "Mod+WheelUp" = "window-focus-up";
             "Mod+WheelDown" = "window-focus-down";
             "Mod+Shift+Escape" = "spawn noctalia msg panel-toggle session";
+            "Mod+Shift+E" = "session-quit skip-confirmation";
+            "Mod+Shift+P" = "dpms-off";
             "XF86AudioRaiseVolume" = {
               action = "spawn noctalia msg volume-up";
               allow_when_locked = true;
@@ -159,6 +240,16 @@ in
         settings.wallpaper = {
           enabled = true;
           default.path = "${./_assets/wallpaper-space-teal.png}";
+        };
+        settings.shell = {
+          clipboard_enabled = true;
+          screenshot = {
+            save_to_file = true;
+            directory = "~/pictures/screenshots";
+            filename_pattern = "screenshot-%Y-%m-%d-%H-%M-%S";
+            append_mode_suffix = false;
+            annotate = true;
+          };
         };
       };
     };

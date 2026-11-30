@@ -1,11 +1,11 @@
 # Opens a new kitty window in the working directory of the currently-focused
-# terminal under niri: it asks the running compositor
-# for the focused window's PID, walks down the process tree to the foreground
-# child, and reads its /proc/<pid>/cwd. If the focused window is not a terminal
-# (or the cwd can't be resolved) it falls back to a plain kitty in $HOME.
+# terminal under niri or Umbriel: it asks the running compositor for the
+# focused window's PID, walks down the process tree to the foreground child,
+# and reads its /proc/<pid>/cwd. If the focused window is not a terminal (or
+# the cwd can't be resolved) it falls back to a plain kitty in $HOME.
 #
-# `niri` is invoked from PATH on purpose: in a live session it is the
-# compositor's own binary, so its IPC version always matches.
+# `niri` and `umbriel` are invoked from PATH on purpose: in a live session
+# each command talks to its running compositor.
 { pkgs }:
 pkgs.writeShellScript "kitty-cwd" ''
   set -eu
@@ -13,6 +13,8 @@ pkgs.writeShellScript "kitty-cwd" ''
   pid=""
   if [ -n "''${NIRI_SOCKET:-}" ]; then
     pid=$(niri msg --json focused-window | ${pkgs.jq}/bin/jq -r '.pid // empty')
+  elif [ -n "''${UMBRIEL_SOCKET:-}" ]; then
+    pid=$(umbriel focused-window --json | ${pkgs.jq}/bin/jq -r '.pid // empty')
   fi
 
   dir=""

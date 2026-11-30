@@ -272,6 +272,9 @@ in
       ];
 
       services.cliphist.enable = true;
+      # This remains the clipboard history for the optional Niri session;
+      # Umbriel uses Noctalia's encrypted clipboard history instead.
+      systemd.user.services.cliphist.Unit.ConditionEnvironment = lib.mkForce "NIRI_SOCKET";
 
       xdg.configFile."niri/config.kdl".text = ''
         // Managed by NixOS (cfi2017.graphical.niri)
@@ -284,7 +287,6 @@ in
             }
             touchpad {
                 // tap
-                natural-scroll
                 accel-profile "flat"
             }
             mouse {

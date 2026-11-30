@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 {
@@ -20,15 +19,15 @@
 
   # TODO: Create a nicer options structure
   config = lib.mkIf config.cfi2017.graphical.enable {
-    # Override Niri's fallback session while still allowing a host to set a
+    # Keep Umbriel selected by default while still allowing a host to set a
     # normal-priority defaultSession of its own.
     services.displayManager.defaultSession = lib.mkOverride 900 "umbriel";
 
-    services.greetd = {
+    services.displayManager.noctalia-greeter = {
       enable = true;
-      settings.default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --sessions /run/current-system/sw/share/wayland-sessions --default-session ${config.services.displayManager.defaultSession}";
-        user = "greeter";
+      settings = {
+        session.default = "umbriel";
+        keyboard.layout = "ch";
       };
     };
 

@@ -46,6 +46,10 @@
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
     };
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     umbriel = {
       url = "github:noctalia-dev/umbriel/cachix";
     };
@@ -150,6 +154,7 @@
       self,
       nixpkgs,
       home-manager,
+      noctalia-greeter,
       ida-pro-flake,
       zen-browser,
       impermanence,
@@ -235,6 +240,7 @@
         impermanence.nixosModule
         home-manager.nixosModules.home-manager
         catppuccin.nixosModules.catppuccin
+        noctalia-greeter.nixosModules.default
         nur.modules.nixos.default
         vicinae.nixosModules.default
         nix-index-database.nixosModules.default

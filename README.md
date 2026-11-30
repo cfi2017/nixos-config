@@ -21,11 +21,19 @@ The core logic is organized in the `modules/` directory, which is split into thr
 
 ### Alternative desktop profile
 
-Niri and Umbriel with Noctalia are both available in the login session chooser
-(press F3). Umbriel is the default session; Noctalia starts with it. To make
-Niri the default again, set `services.displayManager.defaultSession = "niri";`.
+Noctalia Greeter offers both Niri and Umbriel at login. Umbriel is the default
+session; Noctalia starts with it. To make Niri the default again, set
+`services.displayManager.defaultSession = "niri";`.
 The portrait Legion and Samsung displays use vertical scrolling in Umbriel,
 with `Mod+WheelUp` / `Mod+WheelDown` to move through windows.
+
+### Umbriel shortcuts
+
+Noctalia provides the clipboard history and screenshot editor in the default
+Umbriel session. `Mod+Alt+V` opens clipboard history; `Print` starts a region
+capture, `Ctrl+Print` captures the focused display, and `Alt+Print` captures
+the focused window. Screenshots are saved to `~/pictures/screenshots/` and
+open in Noctalia's annotator.
 
 ### niri Cheat Sheet
 
