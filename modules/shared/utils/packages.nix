@@ -75,7 +75,7 @@
       strace-analyzer
 
       pcsc-safenet
-    ];
+    ] ++ lib.optional (!(config.wsl.enable or false)) citrix-workspace;
 
     programs.nix-index-database.comma.enable = true;
 
