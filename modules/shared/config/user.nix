@@ -84,12 +84,13 @@
             isNormalUser = true;
             group = config.cfi2017.user.name;
             hashedPasswordFile = config.sops.secrets."users/${config.cfi2017.user.name}".path;
-            extraGroups = lib.mkIf config.cfi2017.isLinux [
+            extraGroups = [
               "systemd-journal"
               "systemd-resolve"
               "wheel"
               "dialout"
-            ];
+            ]
+            ++ lib.optional config.networking.networkmanager.enable "networkmanager";
           })
           # Darwin-specific user configuration (no extra fields needed)
         ];

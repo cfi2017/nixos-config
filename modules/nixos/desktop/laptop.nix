@@ -30,6 +30,12 @@ let
 in
 {
   config = lib.mkIf (config.cfi2017.graphical.enable && config.cfi2017.graphical.laptop) {
+    services.upower.enable = true;
+    services.tlp.pd.enable = config.services.tlp.enable;
+    services.power-profiles-daemon.enable = !config.services.tlp.enable;
+
+    environment.systemPackages = [ pkgs.acpi ];
+
     # Docked -- or with any external display connected -- closing the lid does
     # nothing, and the desktop session disables the internal panel. Everything else
     # suspends, including "charger attached but no monitor", which is a bag

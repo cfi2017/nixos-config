@@ -323,6 +323,7 @@ in
           "goatnath/spotify-lyrics"
         ];
         settings.bar.default = {
+          margin_ends = 0;
           start = [
             "launcher"
             "workspaces"
@@ -342,6 +343,7 @@ in
             "bluetooth"
             "volume"
             "brightness"
+            "power_profile"
             "battery"
             "control-center"
             "session"
