@@ -33,7 +33,12 @@ Noctalia provides the clipboard history and screenshot editor in the default
 Umbriel session. `Mod+Alt+V` opens clipboard history; `Print` starts a region
 capture, `Ctrl+Print` captures the focused display, and `Alt+Print` captures
 the focused window. Screenshots are saved to `~/pictures/screenshots/` and
-open in Noctalia's annotator.
+open in Noctalia's annotator. `Mod+Alt+L` uses Noctalia's lock screen.
+
+When a dock output disconnects, Umbriel preserves evacuated workspaces and
+their original layout rules on a temporary output. A workspace can therefore
+keep its previous scrolling direction until it returns to its original output
+or is recreated.
 
 ### niri Cheat Sheet
 

@@ -75,7 +75,7 @@ let
       ];
       workspace_axis = "horizontal";
     };
-    "PNP(AOC) U34G2G4R3 0x00000B3E" = {
+    "AOC U34G2G4R3 0x00000B3E" = {
       position = [
         0
         880
@@ -254,7 +254,7 @@ in
             "Mod+Ctrl+K" = "window-modify-secondary-extent -0.1";
             "Mod+Ctrl+J" = "window-modify-secondary-extent 0.1";
 
-            "Mod+Alt+L" = "spawn hyprlock";
+            "Mod+Alt+L" = "spawn noctalia msg session lock";
             "Mod+Alt+E" = "spawn kitty --hold -e yazi";
             "Mod+Alt+N" = "spawn noctalia msg panel-toggle notifications";
             "Mod+Alt+V" = "spawn noctalia msg panel-toggle clipboard";

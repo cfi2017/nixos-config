@@ -204,7 +204,7 @@ in
       # --- home: AOC 3440x1440 ultrawide followed by a portrait Legion
       # The Legion is 3200 logical pixels tall after rotation at 0.8 scale.
       # Centre the 1440-high AOC against it: (3200 - 1440) / 2 = 880.
-      "PNP(AOC) U34G2G4R3 0x00000B3E" = {
+      "AOC U34G2G4R3 0x00000B3E" = {
         position = {
           x = 0;
           y = 880;
