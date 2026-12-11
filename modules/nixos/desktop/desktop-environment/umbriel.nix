@@ -326,6 +326,7 @@ in
         };
         settings.plugins.enabled = [
           "harveywuk/airpods"
+          "prponkshe/umbriel-displays"
           "noctalia/umbriel-companion"
           "andrewdems/vpn-manager"
           "barrulus/umbriel-shaders"
@@ -343,6 +344,7 @@ in
           end = [
             "media"
             "spotify-lyrics"
+            "umbriel-displays"
             "vpn-manager"
             "umbriel-companion"
             "umbriel-shaders"
@@ -362,6 +364,7 @@ in
         settings.widget = {
           airpods.type = "harveywuk/airpods:airpods";
           spotify-lyrics.type = "goatnath/spotify-lyrics:lyrics";
+          umbriel-displays.type = "prponkshe/umbriel-displays:bar";
           vpn-manager.type = "andrewdems/vpn-manager:bar";
           umbriel-companion.type = "noctalia/umbriel-companion:bar";
           umbriel-shaders.type = "barrulus/umbriel-shaders:shaders-bar";
