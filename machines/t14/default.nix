@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [
     ./disko.nix
@@ -35,7 +35,10 @@
   hardware = {
     enableRedistributableFirmware = true;
     enableAllFirmware = true;
-    graphics.enable = true;
+    graphics = {
+      enable = true;
+      extraPackages = [ pkgs.intel-media-driver ];
+    };
     nvidia.open = false;
   };
 
