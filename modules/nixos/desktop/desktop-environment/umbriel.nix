@@ -84,9 +84,19 @@ let
     };
     "Samsung Electric Company LS24D60xU HNAY300293" = {
       mode = "2560x1440@59.951";
+      position = [
+        4480
+        880
+      ];
+      layout.scrolling.default_extent_fraction = 0.5;
     };
     "Samsung Electric Company LS24A600U H4ZRB00204" = {
       mode = "2560x1440@59.951";
+      position = [
+        1920
+        880
+      ];
+      layout.scrolling.default_extent_fraction = 0.5;
     };
     "Samsung Electric Company LS24A600U H4ZRC01370" = {
       transform = "90";
@@ -226,24 +236,24 @@ in
             "Mod+Ctrl+U" = "column-move-to-workspace-next";
             "Mod+Ctrl+I" = "column-move-to-workspace-previous";
 
-            "Mod+1" = "workspace-switch 1";
-            "Mod+2" = "workspace-switch 2";
-            "Mod+3" = "workspace-switch 3";
-            "Mod+4" = "workspace-switch 4";
-            "Mod+5" = "workspace-switch 5";
-            "Mod+6" = "workspace-switch 6";
-            "Mod+7" = "workspace-switch 7";
-            "Mod+8" = "workspace-switch 8";
-            "Mod+9" = "workspace-switch 9";
-            "Mod+Shift+1" = "column-move-to-workspace 1";
-            "Mod+Shift+2" = "column-move-to-workspace 2";
-            "Mod+Shift+3" = "column-move-to-workspace 3";
-            "Mod+Shift+4" = "column-move-to-workspace 4";
-            "Mod+Shift+5" = "column-move-to-workspace 5";
-            "Mod+Shift+6" = "column-move-to-workspace 6";
-            "Mod+Shift+7" = "column-move-to-workspace 7";
-            "Mod+Shift+8" = "column-move-to-workspace 8";
-            "Mod+Shift+9" = "column-move-to-workspace 9";
+            "Mod+1" = "workspace-switch --index 1";
+            "Mod+2" = "workspace-switch --index 2";
+            "Mod+3" = "workspace-switch --index 3";
+            "Mod+4" = "workspace-switch --index 4";
+            "Mod+5" = "workspace-switch --index 5";
+            "Mod+6" = "workspace-switch --index 6";
+            "Mod+7" = "workspace-switch --index 7";
+            "Mod+8" = "workspace-switch --index 8";
+            "Mod+9" = "workspace-switch --index 9";
+            "Mod+Shift+1" = "column-move-to-workspace --index 1";
+            "Mod+Shift+2" = "column-move-to-workspace --index 2";
+            "Mod+Shift+3" = "column-move-to-workspace --index 3";
+            "Mod+Shift+4" = "column-move-to-workspace --index 4";
+            "Mod+Shift+5" = "column-move-to-workspace --index 5";
+            "Mod+Shift+6" = "column-move-to-workspace --index 6";
+            "Mod+Shift+7" = "column-move-to-workspace --index 7";
+            "Mod+Shift+8" = "column-move-to-workspace --index 8";
+            "Mod+Shift+9" = "column-move-to-workspace --index 9";
 
             "Mod+V" = "window-toggle-floating";
             "Mod+F" = "window-toggle-maximize";

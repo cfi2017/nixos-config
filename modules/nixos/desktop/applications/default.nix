@@ -25,6 +25,7 @@
         pkgs.signal-desktop
         pkgs.citrix-workspace
         pkgs.keepassxc
+        pkgs.parsec-bin
         # pkgs.libreoffice
         # pkgs.super-productivity
       ];
