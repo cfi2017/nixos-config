@@ -7,6 +7,23 @@
 }:
 let
   kitty-cwd = import ./kitty-cwd.nix { inherit pkgs; };
+  displayState = import ./display-state.nix { inherit pkgs; };
+
+  lidClose = pkgs.writeShellApplication {
+    name = "umbriel-lid-close";
+    runtimeInputs = [
+      displayState
+      config.programs.umbriel.package
+    ];
+    text = ''
+      # Match logind's docked rule: an external display means stay awake and
+      # remove the internal panel; otherwise leave it alone so lid-close can
+      # suspend the laptop.
+      if display-state external-connected; then
+        umbriel msg output-disable eDP-1
+      fi
+    '';
+  };
 
   noctaliaCache = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
@@ -181,7 +198,7 @@ in
         settings = {
           include.optional.files = [ "noctalia-shaders.toml" ];
           events = {
-            lid_close = "umbriel msg output-disable eDP-1";
+            lid_close = lib.getExe lidClose;
             lid_open = "umbriel msg output-enable eDP-1";
           };
           general.autostart = [ "noctalia" ];
