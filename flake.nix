@@ -223,6 +223,8 @@
       ]);
 
       sharedModules = [
+        nix-index-database.nixosModules.default
+
         (
           {
             inputs,
@@ -255,7 +257,6 @@
         noctalia-greeter.nixosModules.default
         nur.modules.nixos.default
         vicinae.nixosModules.default
-        nix-index-database.nixosModules.default
         # inputs.microsoft-azurevpnclient.nixosModules.default
         # binaryninja-flake.nixosModules.binaryninja
 
