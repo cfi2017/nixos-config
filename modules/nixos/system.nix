@@ -73,7 +73,6 @@
 
     environment.systemPackages = with pkgs; [
       lshw
-      bridge-utils
       intel-ocl
     ];
 

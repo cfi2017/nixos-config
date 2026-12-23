@@ -52,7 +52,7 @@
 
       zammad-tui
 
-      jetbrains.rust-rover
+      rust-rover
 
       # enshittification
       claude-code
